@@ -7,55 +7,54 @@ paths:
   /rail-waybill-interchange:
     post:
       tags:
-        - rail waybill interchange
+      - rail waybill interchange
       summary: Rail Waybill Interchange Information
       responses:
-        "201":
+        '201':
           content:
             application/json:
               schema:
                 type: object
                 title: RailWaybillInterchangeInformationCreated
                 required:
-                  - data
+                - data
                 properties:
                   data:
-                    $ref: "#/components/schemas/RailWaybillInterchangeType"
+                    $ref: '#/components/schemas/RailWaybillInterchangeType'
               examples:
                 created:
                   value:
                     data:
                       Rail_Carrier: CSXT
                       equipment_id:
-                        number: "11454"
+                        number: '11454'
                         initial: GPFX
-                        equipment_identification_number: "0001886691"
+                        equipment_identification_number: '0001886691'
                       Shipment_Identifier: CSXT123456
                       Correction_Indicator: CA
-                      Transaction_Reference_Date: "20260402"
+                      Transaction_Reference_Date: '20260402'
                       Transaction_Reference_Number: TXN20240315001
                   summary: Successful creation
           description: The request was successful, and a new resource was created.
       parameters: []
-      description: Dummy endpoint to clarify that RailWaybillInterchange is the root
-        definition in the schema list
+      description: Dummy endpoint to clarify that RailWaybillInterchange is the root definition in the schema list
       operationId: railWaybillInterchangeInformation
       requestBody:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RailWaybillInterchangeType"
+              $ref: '#/components/schemas/RailWaybillInterchangeType'
             examples:
               submitWaybill:
                 value:
                   Rail_Carrier: CSXT
                   equipment_id:
-                    number: "11454"
+                    number: '11454'
                     initial: GPFX
-                    equipment_identification_number: "0001886691"
+                    equipment_identification_number: '0001886691'
                   Shipment_Identifier: CSXT123456
                   Correction_Indicator: CA
-                  Transaction_Reference_Date: "20260402"
+                  Transaction_Reference_Date: '20260402'
                   Transaction_Reference_Number: TXN20240315001
                 summary: Submit a new rail waybill
         required: true
@@ -65,46 +64,44 @@ components:
     EquipmentIdType:
       type: object
       example:
-        number: "11454"
+        number: '11454'
         initial: GPFX
-        equipment_identification_number: "0001886691"
+        equipment_identification_number: '0001886691'
       required:
-        - equipment_identification_number
+      - equipment_identification_number
       properties:
         number:
           type: string
-          example: "11454"
-          description: Sequencing or serial part of an equipment unit's identifying number
-            (pure numeric form for equipment number is preferred).
+          example: '11454'
+          description: Sequencing or serial part of an equipment unit's identifying number (pure numeric form for equipment number is preferred).
         initial:
           type: string
           example: GPFX
           description: Prefix or alphabetic part of an equipment unit's identifying number.
         equipment_identification_number:
           type: string
-          example: "0001886691"
-          description: Unique equipment identifier regardless of stenciled mark.  Commonly
-            referred to as an EIN.
+          example: '0001886691'
+          description: Unique equipment identifier regardless of stenciled mark.  Commonly referred to as an EIN.
       description: Equipment Identification Information
     RailWaybillInterchangeType:
       type: object
       example:
         Rail_Carrier: CSXT
         equipment_id:
-          number: "11454"
+          number: '11454'
           initial: GPFX
-          equipment_identification_number: "0001886691"
+          equipment_identification_number: '0001886691'
         Shipment_Identifier: CSXT123456
         Correction_Indicator: CA
-        Transaction_Reference_Date: "20260402"
+        Transaction_Reference_Date: '20260402'
         Transaction_Reference_Number: TXN20240315001
       required:
-        - Shipment_Identifier
-        - Transaction_Reference_Number
-        - Transaction_Reference_Date
-        - Correction_Indicator
-        - Rail_Carrier
-        - equipment_id
+      - Shipment_Identifier
+      - Transaction_Reference_Number
+      - Transaction_Reference_Date
+      - Correction_Indicator
+      - Rail_Carrier
+      - equipment_id
       properties:
         Rail_Carrier:
           type: string
@@ -112,33 +109,29 @@ components:
           description: Code identifying the standard carrier alpha code
         equipment_id:
           allOf:
-            - $ref: "#/components/schemas/EquipmentIdType"
+          - $ref: '#/components/schemas/EquipmentIdType'
         Shipment_Identifier:
           type: string
           example: CSXT123456
-          description: Prefix or alphabetic part of an equipment unit’s identifying
-            number. (Limited to 2/4 for Rail Transactions.)
+          description: Prefix or alphabetic part of an equipment unit’s identifying number. (Limited to 2/4 for Rail Transactions.)
         Correction_Indicator:
           enum:
-            - CA
-            - CO
+          - CA
+          - CO
           type: string
           example: CA
-          description: >-
-            Code used to indicate that the transaction set contains information
-            which corrects a previous billing
-
+          description: |-
+            Code used to indicate that the transaction set contains information which corrects a previous billing
             CA - Cancelled Bill CO - Correction
         Transaction_Reference_Date:
           type: string
-          example: "20260402"
+          example: '20260402'
           description: Date of referenced transaction set (CCYYMMDD)
         Transaction_Reference_Number:
           type: string
           example: TXN20240315001
-          description: Sender's assigned number for referenced transaction set (Limited to
-            30 characters for Rail Transaction Sets)
+          description: Sender's assigned number for referenced transaction set (Limited to 30 characters for Rail Transaction Sets)
       description: Used to provide infomration about rail waybills to authorized parties
 tags:
-  - name: rail waybill interchange
-    description: ""
+- name: rail waybill interchange
+  description: ''
