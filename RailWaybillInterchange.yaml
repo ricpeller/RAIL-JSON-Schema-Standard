@@ -29,7 +29,9 @@ paths:
                       equipment_id:
                         number: '11454'
                         initial: GPFX
+                        check_digit: 114544
                         equipment_identification_number: '0001886691'
+                      Transport_Method: R
                       Shipment_Identifier: CSXT123456
                       Correction_Indicator: CA
                       Transaction_Reference_Date: '20260402'
@@ -51,7 +53,9 @@ paths:
                   equipment_id:
                     number: '11454'
                     initial: GPFX
+                    check_digit: 114544
                     equipment_identification_number: '0001886691'
+                  Transport_Method: R
                   Shipment_Identifier: CSXT123456
                   Correction_Indicator: CA
                   Transaction_Reference_Date: '20260402'
@@ -66,9 +70,11 @@ components:
       example:
         number: '11454'
         initial: GPFX
+        check_digit: 114544
         equipment_identification_number: '0001886691'
       required:
       - equipment_identification_number
+      - check_digit
       properties:
         number:
           type: string
@@ -78,10 +84,18 @@ components:
           type: string
           example: GPFX
           description: Prefix or alphabetic part of an equipment unit's identifying number.
+        check_digit:
+          type: integer
+          format: int32
+          examples:
+          - 114544
+          description: |
+            Number which designates the check digit applied to a piece of
+                        equipment.
         equipment_identification_number:
           type: string
           example: '0001886691'
-          description: Unique equipment identifier regardless of stenciled mark.  Commonly referred to as an EIN.
+          description: Unique equipment identifier regardless of stenciled mark.  Commonly referred to as an EIN
       description: Equipment Identification Information
     RailWaybillInterchangeType:
       type: object
@@ -90,7 +104,9 @@ components:
         equipment_id:
           number: '11454'
           initial: GPFX
+          check_digit: 114544
           equipment_identification_number: '0001886691'
+        Transport_Method: R
         Shipment_Identifier: CSXT123456
         Correction_Indicator: CA
         Transaction_Reference_Date: '20260402'
@@ -102,6 +118,7 @@ components:
       - Correction_Indicator
       - Rail_Carrier
       - equipment_id
+      - Transport_Method
       properties:
         Rail_Carrier:
           type: string
@@ -110,6 +127,10 @@ components:
         equipment_id:
           allOf:
           - $ref: '#/components/schemas/EquipmentIdType'
+        Transport_Method:
+          type: string
+          example: R
+          description: "Code specifying the method or type of transportation for the shipment. \n\nR - Rail\nX - Intermodal (Piggyback)"
         Shipment_Identifier:
           type: string
           example: CSXT123456
